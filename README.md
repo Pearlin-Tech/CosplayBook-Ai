@@ -1,742 +1,303 @@
-# 🎨 CosplayBook — Custom Apparel, Without the Chaos
+# CosplayBook AI
 
-> **A role-based custom apparel ordering platform where the customer shops, the vendor fulfils, and the admin runs the whole show.**
+### Design a custom piece. See it take shape. Follow the journey from storefront to fulfilment.
 
-CosplayBook was built around a simple idea:
+CosplayBook AI is a custom apparel shopping and operations concept. It brings product discovery, garment customization, and dedicated customer, vendor, and admin experiences into one web application.
 
-**Ordering a custom T-shirt should be easy. Managing all those orders shouldn't be a headache.**
+The idea is simple: make custom apparel easier to picture and personalize, while giving the people behind the order a clearer workflow to manage.
 
-So instead of building just another storefront, this project connects the three sides of the operation:
+<p align="center">
+  <a href="https://cosplaybook-ai.netlify.app/"><strong>View the live demo</strong></a>
+  ·
+  <a href="https://github.com/Pearlin-Tech/CosplayBook-Ai">Explore the repository</a>
+</p>
 
-**Customer → Order → Vendor → Delivery → Admin**
-
-The result is a complete web experience for selling customised apparel while keeping the operational side visible and manageable.
+<!-- Add 2–4 screenshots or a short demo GIF here. Suggested: storefront, 3D studio, saved designs, and dashboard. -->
 
 ---
 
-## 🌐 What is CosplayBook?
+## Contents
 
-**CosplayBook** is a custom apparel e-commerce platform designed around three different user experiences:
+- [The idea](#the-idea)
+- [The problem](#the-problem)
+- [Product goals](#product-goals)
+- [Who it is for](#who-it-is-for)
+- [Storyboarding the experience](#storyboarding-the-experience)
+- [Features and current scope](#features-and-current-scope)
+- [How the app is organized](#how-the-app-is-organized)
+- [Technology](#technology)
+- [Data, authentication, and demo behavior](#data-authentication-and-demo-behavior)
+- [Project structure](#project-structure)
+- [Run it locally](#run-it-locally)
+- [Available commands](#available-commands)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
-| Role | What they do |
+---
+
+## The idea
+
+A custom apparel purchase starts with imagination: *What if this garment came in another color? Where would the artwork sit? How would the design look from the back?*
+
+CosplayBook puts that exploration at the centre of the shopping experience. Customers can browse collections, personalize a garment in the Studio, preview the design, and continue into the shopping flow. The project also explores what happens after a customer places an order: vendors need a focused workspace for fulfilment, while administrators need a platform-level view.
+
+That gives the product two connected sides:
+
+1. **A creative storefront** where a customer can explore and configure apparel.
+2. **An operations experience** that gives vendors and administrators role-specific views.
+
+CosplayBook is currently a product prototype. The interface demonstrates the intended experience, while some data and workflows still depend on demo behavior or sample content.
+
+## The problem
+
+Custom apparel can be difficult to buy online. Product images may not show enough detail, design choices can feel disconnected from the garment, and the steps after purchase may be unclear.
+
+On the operations side, a storefront alone does not help a vendor understand what needs attention or give an administrator a clear overview of the platform.
+
+CosplayBook explores a more connected flow:
+
+> **Discover → Customize → Review → Order → Fulfil**
+
+The product studio helps make the design tangible. Role-specific routes explore how the customer-facing experience could connect to vendor and admin workflows.
+
+## Product goals
+
+- Help customers understand how their design choices affect a garment.
+- Make customization feel visual and approachable.
+- Give customers a place to revisit saved designs.
+- Give vendors and administrators distinct workspaces.
+- Keep the interface modular enough to evolve as the product grows.
+- Be clear about which parts are interactive prototype behavior and which depend on backend setup.
+
+## Who it is for
+
+| User | Need | CosplayBook experience |
+|---|---|---|
+| Customer | Find and personalize apparel before deciding what to buy. | Storefront, collections, sizing guidance, Studio, cart and checkout routes. |
+| Vendor | Review and act on fulfilment work. | Vendor workspace and dashboard routes. |
+| Administrator | Review platform activity and manage administrative workflows. | Admin dashboard with a session and profile-role check in the route. |
+
+## Storyboarding the experience
+
+### 1. A customer imagines a design
+
+**Moment:** The customer lands on the storefront looking for a garment that feels personal.
+
+**They can:** Browse the site, look through collections, read product information, and use sizing and care pages as references.
+
+**Product opportunity:** Make product details, available options, and customization entry points easy to find.
+
+### 2. The customer makes it their own
+
+**Moment:** The customer opens the Studio and wants to see whether their idea works on a garment.
+
+**They can:** Choose garment options such as color, size, material, and print method; upload artwork or add text; choose a placement; and preview the garment in the 3D viewer. The Studio also includes front/back views and viewer controls.
+
+**Product opportunity:** Keep each choice visible in the preview and make it easy to adjust or compare a design.
+
+### 3. The customer wants to come back later
+
+**Moment:** The customer has a design they are not ready to order.
+
+**They can:** Save a design and revisit it in the Vault. Saved design records are stored in browser local storage in the current implementation.
+
+**Product opportunity:** Connect saved designs to a customer account so they can follow the customer across devices.
+
+### 4. The customer continues to checkout
+
+**Moment:** The customer is ready to proceed with a configured item.
+
+**They can:** Add the design to the shopping flow and continue through the cart, checkout, and success routes.
+
+**Prototype boundary:** A checkout page in the application does not by itself mean that payment processing, order storage, or fulfilment integration is configured. Those services should be documented once they are implemented and verified.
+
+### 5. The vendor reviews operations
+
+**Moment:** The vendor needs a dedicated place to review fulfilment activity.
+
+**They can:** Open vendor-facing pages and dashboard views.
+
+**Prototype boundary:** Vendor portal content includes sample/mock data. Treat dashboard metrics and orders as demo content unless connected to verified live data.
+
+### 6. The administrator oversees the platform
+
+**Moment:** The administrator needs a platform-level view rather than the customer shopping interface.
+
+**They can:** Open the admin route, which checks the Supabase session and profile role when demo mode is off.
+
+**Prototype boundary:** The route bypasses that check when `VITE_DEMO_MODE=true`. Demo mode is for local exploration; it is not a production security control. Production authorization must also be enforced by the backend and database policies.
+
+## Features and current scope
+
+| Area | What the project includes | Current status |
+|---|---|---|
+| Storefront | Home, collections, product discovery, journal, contact, reviews, sizing, and care routes. | Interface routes present |
+| Customization Studio | Garment options, artwork upload, text overlays, placement choices, a 3D viewer, and front/back views. | Interactive prototype |
+| Saved designs | Save and revisit configured designs in the Vault. | Stored in the browser |
+| Shopping flow | Cart, checkout, and success routes. | UI flow present; payment and order persistence need verification |
+| Vendor experience | Vendor route and dashboard pages. | Includes sample/mock data |
+| Admin experience | Admin route and dashboard. | Route checks Supabase session/profile role outside demo mode |
+| Authentication | Supabase client integration and login route. | Requires project configuration |
+| AI functionality | The repository name includes “AI.” | No AI generation capability is described here; add this claim after an AI feature is implemented and verified |
+
+## How the app is organized
+
+```mermaid
+flowchart LR
+    Customer[Customer] --> Storefront[Storefront and collections]
+    Storefront --> Studio[Customization Studio]
+    Studio --> Preview[3D garment preview]
+    Preview --> Saved[Saved designs / Vault]
+    Preview --> Shopping[Cart and checkout UI]
+
+    Vendor[Vendor] --> VendorUI[Vendor routes and dashboard]
+    Admin[Administrator] --> AdminUI[Admin routes and dashboard]
+
+    Auth[Supabase Auth and profile role check] -. configured routes .-> AdminUI
+    Browser[(Browser local storage)] -. saved design data .-> Saved
+    Sample[(Sample vendor data)] -. prototype content .-> VendorUI
+```
+
+This diagram shows the application’s current experience and integrations. It does not imply that payment processing, order fulfilment, or every dashboard view is connected to a production backend.
+
+## Technology
+
+| Layer | Technologies | Use in the project |
+|---|---|---|
+| Application | React, TypeScript | Component-based interface and typed application code. |
+| Routing and app framework | TanStack Router, TanStack Start | File-based routes and application structure. |
+| Development and build | Vite | Local development and production build tooling. |
+| Styling and components | Tailwind CSS, Radix UI, shadcn-style components | Styling and reusable interface primitives. |
+| 3D and motion | Three.js, React Three Fiber, Drei, Framer Motion | Garment preview and interface transitions. |
+| Forms and feedback | React Hook Form, Sonner | Form handling and action feedback. |
+| Charts | Recharts | Dashboard data visualization. |
+| Authentication/data client | Supabase JavaScript client | Supabase session and profile-role access checks. |
+
+The repository also includes supporting libraries for icons, carousels, date selection, dialogs, menus, and other interface patterns. See `package.json` for the complete dependency list.
+
+## Data, authentication, and demo behavior
+
+CosplayBook combines browser-side prototype behavior with Supabase integration:
+
+- **Saved designs:** Stored in local storage, so they remain in the same browser but are not automatically shared across devices.
+- **Admin access check:** With demo mode off, the admin route checks for a Supabase session and reads the user’s role from the `profiles` table.
+- **Demo mode:** Setting `VITE_DEMO_MODE=true` bypasses that route-level admin check. Use this only for local/demo exploration.
+- **Vendor data:** The repository includes mock vendor portal data. Do not treat it as live order or sales data.
+- **Orders and payments:** The presence of cart, checkout, and success routes does not confirm that orders are saved to a backend or that payments are processed.
+
+For production use, enforce permissions in Supabase policies and database rules as well as in the UI. Never expose a Supabase service-role key in client code.
+
+## Project structure
+
+```text
+CosplayBook-Ai/
+├── public/                  # Static assets
+├── src/
+│   ├── assets/              # App assets
+│   ├── components/          # Shared interface components
+│   ├── hooks/               # Reusable React hooks
+│   ├── lib/                 # Shared utilities and integrations
+│   ├── mocks/               # Sample data for prototype views
+│   ├── pages/               # Dashboard and portal page components
+│   └── routes/              # File-based application routes
+├── package.json             # Dependencies and project scripts
+├── vite.config.ts           # Vite configuration
+├── netlify.toml             # Netlify configuration
+└── vercel.json              # Vercel configuration
+```
+
+### Main routes
+
+| Route | Purpose |
 |---|---|
-| 🛍️ **Customer** | Browse products, customise apparel, place orders and track them |
-| 📦 **Vendor** | See incoming orders, pending deliveries and operational stats |
-| 🛠️ **Admin** | Manage the platform, users/orders and monitor overall activity |
-
-The interesting part isn't only the storefront.
-
-The project treats the store as an **operational system** — customers create demand, vendors handle fulfilment, and admins get a central view of what is happening.
-
----
-
-## ✨ The Core Experience
-
-### 🛍️ Customer Side
-
-A customer can move through the buying journey without touching the management side of the system.
-
-- Browse available apparel
-- Explore product details
-- Choose/customise products
-- Place orders
-- View order-related information
-- Use the customer-facing shopping interface
-
-### 📦 Vendor Side
-
-The vendor gets a dedicated workspace instead of having to manage everything through the customer UI.
-
-- View new orders
-- Check pending deliveries
-- Track order activity
-- View operational statistics
-- Manage the vendor-side workflow
-
-### 🛠️ Admin Side
-
-The admin panel acts as the control room.
-
-- Monitor platform activity
-- Manage the overall order workflow
-- Handle administrative operations
-- View platform-level statistics
-- Keep customer/vendor operations organised
-
----
-
-# 🧠 Why this project is different
-
-A normal e-commerce demo usually stops at:
-
-> **Product → Cart → Checkout**
-
-CosplayBook goes a step further:
-
-> **Customer → Order → Vendor → Fulfilment → Admin oversight**
-
-That makes it closer to a small **multi-role commerce system** than a simple shopping website.
-
-The project was also designed with a clear separation between what each type of user should see. A customer shouldn't need access to vendor operations, and a vendor shouldn't need the entire admin interface.
-
----
-
-# 🏗️ High-Level Architecture
-
-```text
-                         ┌──────────────────┐
-                         │     CUSTOMER     │
-                         │                  │
-                         │ Browse / Order   │
-                         └────────┬─────────┘
-                                  │
-                                  ▼
-                         ┌──────────────────┐
-                         │     COSPLAYBOOK  │
-                         │   Web Application│
-                         └────────┬─────────┘
-                                  │
-                    ┌─────────────┼─────────────┐
-                    │             │             │
-                    ▼             ▼             ▼
-              ┌──────────┐  ┌──────────┐  ┌──────────┐
-              │  ADMIN   │  │  VENDOR  │  │ CUSTOMER │
-              │ Dashboard│  │ Dashboard│  │  Orders  │
-              └────┬─────┘  └────┬─────┘  └────┬─────┘
-                   │             │              │
-                   └─────────────┼──────────────┘
-                                 ▼
-                         ┌──────────────────┐
-                         │     SUPABASE     │
-                         │ Database / Auth  │
-                         └──────────────────┘
-```
-
-The frontend is built as a modern React/TypeScript application, while Supabase provides the backend service layer used by the application.
-
----
-
-# 🧰 Tech Stack
-
-## Frontend
-
-- **React 18**
-- **TypeScript**
-- **Vite**
-- **TanStack Router**
-- **TanStack Start**
-- **React Router DOM**
-- **Tailwind CSS**
-- **Tailwind Merge**
-- **Tailwind Animate**
-- **shadcn/ui style component architecture**
-- **Radix UI primitives**
-
-## Backend / Data
-
-- **Supabase**
-- **Supabase JavaScript Client**
-- **Supabase database/backend services**
-
-## UI & Interaction
-
-- **Framer Motion** — animations and transitions
-- **Lucide React** — icons
-- **Sonner** — toast notifications
-- **React Hook Form** — form handling
-- **React Day Picker** — date selection
-- **Embla Carousel** — carousel interactions
-- **Vaul** — drawer-style interfaces
-- **cmdk** — command menu interactions
-- **React Resizable Panels** — resizable UI layouts
-- **Input OTP** — OTP-style input components
-
-## Data Visualization
-
-- **Recharts** — charts and dashboard visualisation
-
-## 3D / Visual Layer
-
-- **Three.js**
-- **React Three Fiber**
-- **@react-three/drei**
-
-These libraries make it possible to build richer visual experiences beyond standard HTML/CSS interfaces.
-
-## Validation / Utility
-
-- **AJV**
-- **class-variance-authority**
-- **react-is**
-
-## Developer Tooling
-
-- **ESLint**
-- **TypeScript**
-- **TypeScript ESLint**
-- **Vite**
-- **Prettier**
-- **Tailwind CSS Vite plugin**
-
-## Deployment / Build
-
-- **Netlify Vite plugin**
-- **Vercel configuration**
-- **Nitro**
-- **Vite production builds**
-
----
-
-# 📦 Dependency Snapshot
-
-The repository currently includes a fairly broad modern frontend stack.
-
-Some of the major dependencies include:
-
-```text
-React
-TypeScript
-Vite
-Supabase
-TanStack Router
-TanStack Start
-React Router
-Framer Motion
-Recharts
-Three.js
-React Three Fiber
-Radix UI
-Tailwind CSS
-React Hook Form
-Lucide React
-Sonner
-Embla Carousel
-React Day Picker
-Vaul
-cmdk
-AJV
-```
-
-The project also contains a large collection of Radix primitives for accessible UI building, including:
-
-```text
-Accordion
-Alert Dialog
-Aspect Ratio
-Avatar
-Checkbox
-Collapsible
-Context Menu
-Dialog
-Dropdown Menu
-Hover Card
-Label
-Menubar
-Navigation Menu
-Popover
-Progress
-Radio Group
-Scroll Area
-Select
-Separator
-Slider
-Slot
-Switch
-Tabs
-Toast
-Toggle
-Toggle Group
-Tooltip
-```
-
-That gives the UI a strong component foundation instead of relying on one giant custom component.
-
----
-
-# 🔐 Role-Based Access
-
-CosplayBook is built around three distinct roles:
-
-```text
-                    ┌───────────────┐
-                    │     ADMIN     │
-                    │ Full control  │
-                    └───────┬───────┘
-                            │
-              ┌─────────────┴─────────────┐
-              │                           │
-              ▼                           ▼
-       ┌──────────────┐            ┌──────────────┐
-       │    VENDOR    │            │   CUSTOMER   │
-       │ Fulfilment   │            │   Shopping   │
-       └──────────────┘            └──────────────┘
-```
-
-The goal is simple:
-
-**Show each person the information they actually need.**
-
----
-
-# 🧪 Demo Accounts
-
-The following test accounts can be used to explore the different role experiences.
-
-> ⚠️ These are **demo/test credentials only**. Do not use real passwords in a public repository. If these accounts are connected to a real production backend, rotate the passwords before deployment.
-
-### 📦 Vendor
-
-```text
-Email: Vendor-vendor@gmail.com
-Password: Vendor@1234
-```
-
-### 🛠️ Admin
-
-```text
-Email: admin-test1234@gmail.com
-Password: Test@1234
-```
-
-### 🛍️ Customer
-
-```text
-Email: Customer-customer@gmail.com
-Password: Customer@1234
-```
-
----
-
-# 🚀 Running the Project Locally
-
-## 1. Clone the repository
+| `/` | Storefront landing page |
+| `/collections` | Product collections |
+| `/studio` | Product customization Studio |
+| `/vault` | Saved designs |
+| `/sizing` | Sizing information |
+| `/care` | Garment care information |
+| `/journal` | Editorial content |
+| `/reviews` | Reviews experience |
+| `/contact` | Contact page |
+| `/login` | Login experience |
+| `/checkout` | Checkout interface |
+| `/success` | Post-checkout success route |
+| `/vendor` | Vendor workspace |
+| `/admin` | Admin workspace |
+
+## Run it locally
+
+### Prerequisites
+
+- Node.js compatible with the project’s Vite version
+- npm
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Pearlin-Tech/CosplayBook-Ai.git
 cd CosplayBook-Ai
 ```
 
-## 2. Install dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-## 3. Configure environment variables
+### 3. Configure Supabase
 
-Create/configure your local `.env` file with the Supabase configuration required by the application.
-
-Do **not** commit real secrets.
-
-Typical Supabase frontend configuration looks like:
+If you want to use the Supabase-backed authentication flow, create a local `.env` file with the variables expected by the project:
 
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_DEMO_MODE=false
 ```
 
-Use the exact variable names expected by the source code/environment configuration in your local version.
+Use only the public anon key in browser code. Never put a service-role key or real user password in this file or in the README. If your local app supports a no-backend demo mode, document that behavior separately and keep it limited to local/demo use.
 
-## 4. Start the development server
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Vite will start the development environment and provide a local URL.
+Vite will print the local development URL in the terminal.
 
----
-
-# 🧪 Available Scripts
-
-From `package.json`:
+## Available commands
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Run TypeScript type checking |
+| `npm run dev` | Start the development server. |
+| `npm run build` | Create a production build. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run ESLint. |
+| `npm run typecheck` | Run TypeScript checks. |
 
-A typical development cycle:
+## Roadmap
 
-```bash
-npm run dev
-```
+Potential next steps for the product:
 
-Then before shipping:
+- Align the in-app brand and copy with the CosplayBook name.
+- Connect saved designs to signed-in customer accounts.
+- Persist carts and orders through a verified backend workflow.
+- Integrate a payment provider and document the end-to-end order lifecycle.
+- Replace mock vendor records with role-protected live data.
+- Add inventory, fulfilment status, and customer order tracking.
+- Add automated tests for customization, access rules, and checkout states.
+- Implement and document a concrete AI feature before describing the product as AI-powered.
 
-```bash
-npm run typecheck
-npm run lint
-npm run build
-```
+## Contributing
 
----
+Contributions and thoughtful feedback are welcome.
 
-# 📁 Repository Structure
+1. Open an issue describing the improvement or bug.
+2. Keep changes focused and follow the existing project structure.
+3. Run the relevant project checks before submitting a pull request.
+4. Include screenshots for visible interface changes.
 
-At the top level, the repository currently contains:
+## License
 
-```text
-CosplayBook-Ai/
-│
-├── .lovable/
-├── .vercel/
-├── public/
-├── src/
-│
-├── .env
-├── .gitignore
-├── .npmrc
-├── .prettierignore
-├── .prettierrc
-├── components.json
-├── eslint.config.js
-├── index.html
-├── netlify.toml
-├── package.json
-├── package-lock.json
-├── test-proxy.js
-├── tsconfig.json
-├── vercel.json
-└── vite.config.ts
-```
-
-### A note about the project setup
-
-The repository contains both Vercel and Netlify-related configuration, making the project flexible for different deployment workflows.
-
----
-
-# 🎯 Product Flow
-
-The application can be thought of as a simple pipeline:
-
-```text
-        CUSTOMER
-           │
-           ▼
-   Browse Products
-           │
-           ▼
-      Customise
-           │
-           ▼
-      Place Order
-           │
-           ▼
-      ┌─────────┐
-      │  ORDER  │
-      └────┬────┘
-           │
-           ▼
-        VENDOR
-           │
-           ├── New Orders
-           │
-           ├── Pending Delivery
-           │
-           └── Operational Stats
-           │
-           ▼
-       FULFILMENT
-           │
-           ▼
-         ADMIN
-           │
-           └── Platform Oversight
-```
-
-This workflow is the main idea behind the project.
-
----
-
-# 📊 Dashboard Thinking
-
-The vendor/admin experiences aren't just collections of buttons.
-
-They are structured around information:
-
-```text
-Orders
-   ↓
-What is new?
-   ↓
-What is pending?
-   ↓
-What needs attention?
-   ↓
-What does the current activity look like?
-```
-
-Charts and dashboard components are supported through **Recharts**, while the wider UI uses reusable component primitives.
-
----
-
-# 🎨 UI Philosophy
-
-CosplayBook uses a component-driven frontend rather than putting everything into a few massive pages.
-
-The stack combines:
-
-**Tailwind CSS**
-
-for styling,
-
-**Radix UI**
-
-for accessible low-level UI primitives,
-
-**shadcn-style patterns**
-
-for reusable components,
-
-and
-
-**Framer Motion**
-
-for movement and transitions.
-
-That combination makes it easier to keep the interface consistent while still giving individual pages room to feel different.
-
----
-
-# ⚡ Why Vite + React + TypeScript?
-
-The project uses Vite as its development/build layer and React + TypeScript for the application.
-
-That gives the project:
-
-- Fast local development
-- Strong typing
-- Component-based architecture
-- Modern production builds
-- A large React ecosystem
-- Easier maintenance as the application grows
-
----
-
-# 🗄️ Why Supabase?
-
-Supabase gives the project a backend layer without requiring a completely separate traditional server stack.
-
-The application can use Supabase for backend services while keeping the main application in the React/TypeScript ecosystem.
-
-This is especially useful for a project like CosplayBook because the system needs persistent information around:
-
-```text
-Users
-  │
-  ├── Customers
-  ├── Vendors
-  └── Admins
-
-Orders
-  │
-  ├── Customer
-  ├── Product
-  ├── Vendor
-  └── Status
-```
-
----
-
-# 🧩 Interesting Technical Pieces
-
-A few parts of the stack make this project more than a basic CRUD storefront.
-
-### Motion
-
-`framer-motion`
-
-Used to make transitions and interactions feel less static.
-
-### Charts
-
-`recharts`
-
-Useful for turning operational data into visual dashboard information.
-
-### 3D
-
-`three` + `@react-three/fiber` + `@react-three/drei`
-
-Provides the foundation for 3D/interactive visual experiences.
-
-### Forms
-
-`react-hook-form`
-
-Keeps complex forms easier to manage and validate.
-
-### UI primitives
-
-`@radix-ui/*`
-
-Provides reusable primitives for dialogs, menus, tabs, dropdowns, tooltips, switches, etc.
-
-### Notifications
-
-`sonner`
-
-Provides lightweight feedback for actions and state changes.
-
----
-
-# 🛡️ Security Notes
-
-Before deploying this as a real business application:
-
-- Never commit production passwords.
-- Never expose private/service-role Supabase keys in frontend code.
-- Keep `.env` out of version control.
-- Use proper authentication and authorization checks.
-- Verify role permissions on the backend/data layer, not only in the UI.
-- Add database policies/RLS where appropriate.
-- Rotate the demo credentials if they are reused anywhere outside testing.
-- Review all client-side environment variables before deployment.
-
-The UI hiding an admin button is **not** a security boundary.
-
-The backend/database must enforce the permission.
-
----
-
-# 🧪 Testing the Demo
-
-A simple demo run can follow this sequence:
-
-### Test 1 — Customer
-
-```text
-Login
- ↓
-Browse
- ↓
-Select/customise
- ↓
-Place order
- ↓
-Check order information
-```
-
-### Test 2 — Vendor
-
-```text
-Login as Vendor
- ↓
-Open vendor dashboard
- ↓
-Check new orders
- ↓
-Check pending deliveries
- ↓
-Review statistics
-```
-
-### Test 3 — Admin
-
-```text
-Login as Admin
- ↓
-Open admin panel
- ↓
-Review platform activity
- ↓
-Manage/monitor operations
-```
-
-Testing all three accounts gives a much better picture of the system than testing only the storefront.
-
----
-
-# 🚧 Current Scope
-
-CosplayBook currently focuses on the core custom-apparel commerce and management workflow.
-
-The foundation is suitable for expanding into areas such as:
-
-- More advanced product customisation
-- Product variants and sizing
-- Inventory management
-- Delivery partner integration
-- Payment gateway integration
-- Order notifications
-- Customer order tracking
-- Vendor onboarding
-- Sales analytics
-- Customer profiles
-- Reviews and ratings
-- Coupons and promotional campaigns
-- Automated order notifications
-- Mobile/PWA experience
-
----
-
-# 💡 Where the project can go next
-
-The interesting next step isn't simply adding more pages.
-
-It is turning CosplayBook into a proper **multi-vendor custom merchandise platform**.
-
-For example:
-
-```text
-Customer
-   │
-   ├── Design
-   ├── Preview
-   ├── Order
-   └── Track
-        │
-        ▼
-     Platform
-        │
-   ┌────┴────┐
-   ▼         ▼
-Vendor A   Vendor B
-   │         │
-   ▼         ▼
-Print      Print
-Ship       Ship
-   │         │
-   └────┬────┘
-        ▼
-     Customer
-```
-
-That would move the project from an academic/demo e-commerce application toward a more realistic commerce platform.
-
----
-
-# 🧑‍💻 Project
-
-**CosplayBook-Ai**
-
-Built with:
-
-`React` · `TypeScript` · `Vite` · `Supabase` · `Tailwind CSS` · `Radix UI` · `Framer Motion` · `Recharts` · `Three.js`
-
-Repository:
-
-https://github.com/Pearlin-Tech/CosplayBook-Ai
-
-Live application:
-
-https://cosplaybook-ai.netlify.app/
-
----
-
-## ⭐ If you found the project interesting
-
-Have a look through the source, try the different roles, and follow the order flow from the customer side to the vendor/admin side.
-
-The real fun starts when you stop looking at it as a shopping website and start looking at it as an **order management system wearing an e-commerce UI.**
-
----
-
-### Built by Pearlin-Tech
-
-**CosplayBook-Ai — Shop it. Manage it. Fulfil it.**
+No license is currently specified in this repository. Add a `LICENSE` file to define how others may use, modify, and distribute the project.
